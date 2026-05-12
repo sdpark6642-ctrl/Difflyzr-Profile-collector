@@ -8,10 +8,10 @@ mkdir -p /opt/Difflyzr/log
 # curl 공통 옵션
 CURL_OPTS="--silent --insecure --retry 5 --retry-delay 3 --retry-connrefused"
 
-curl $CURL_OPTS -o /opt/Difflyzr/bin/collector.sh  http://172.29.71.210:18917/agent_deploy/collector.sh
-curl $CURL_OPTS -o /opt/Difflyzr/conf/agent.conf http://172.29.71.210:18917/agent_deploy/agent.conf
-curl $CURL_OPTS -o /opt/Difflyzr/conf/token.conf http://172.29.71.210:18917/agent_deploy/token.conf
-curl $CURL_OPTS -o /opt/Difflyzr/conf/.keyfile http://172.29.71.210:18917/agent_deploy/.keyfile
+curl $CURL_OPTS -o /opt/Difflyzr/bin/collector.sh  http://<SERVER_IP>:18917/agent_deploy/collector.sh
+curl $CURL_OPTS -o /opt/Difflyzr/conf/agent.conf http://<SERVER_IP>:18917/agent_deploy/agent.conf
+curl $CURL_OPTS -o /opt/Difflyzr/conf/token.conf http://<SERVER_IP>:18917/agent_deploy/token.conf
+curl $CURL_OPTS -o /opt/Difflyzr/conf/.keyfile http://<SERVER_IP>:18917/agent_deploy/.keyfile
 
 chmod +x /opt/Difflyzr/bin/*
 
