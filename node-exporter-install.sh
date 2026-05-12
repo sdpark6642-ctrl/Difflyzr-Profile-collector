@@ -18,7 +18,9 @@ cd $dir/apps/node-exporter/
 
 # 3. 파일 다운로드 및 압축 해제
 echo "Downloading Node Exporter..."
-curl -L http://<SERVER_IP>:18917/agent_deploy/node_exporter-1.10.2.linux-amd64.tar.gz -O
+SERVER_HOST="${DIFFLYZR_SERVER_HOST:-<SERVER_IP>}"
+SERVER_PORT="${DIFFLYZR_SERVER_PORT:-18917}"
+curl -L http://${SERVER_HOST}:${SERVER_PORT}/agent_deploy/node_exporter-1.10.2.linux-amd64.tar.gz -O
 tar xf node_exporter-1.10.2.linux-amd64.tar.gz
 
 # 파일 이동 (기존 경로 구조 유지)
