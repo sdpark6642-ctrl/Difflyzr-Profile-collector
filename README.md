@@ -1,3 +1,5 @@
+> **[공지]** 설치용 번들 및 설치 스크립트 최신화 작업 진행 중입니다. 완료되는 대로 업데이트할 예정입니다.
+
 # Difflyzr-Profile-collector
 
 Linux 서버 프로파일 수집 에이전트. 대상 서버에 설치되어 시스템 정보를 주기적으로 수집하고 [Difflyzr](https://github.com/coolcho89/Difflyzr) 서버로 전송한다.
