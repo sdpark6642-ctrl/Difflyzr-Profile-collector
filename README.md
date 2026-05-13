@@ -31,10 +31,44 @@ Linux 서버 프로파일 수집 에이전트. 대상 서버에 설치되어 시
 |------|------|
 | `install.sh` | 에이전트 설치 스크립트 |
 | `collector.sh` | 프로파일 수집 및 업로드 메인 스크립트 |
-| `agent.conf` | 서버 접속 정보 설정 |
+| `agent.conf` | 서버 접속 정보 및 에이전트 설정 |
 | `token.conf` | 인증 토큰 |
 | `account.sh` | 계정 관련 보조 스크립트 |
 | `node-exporter-install.sh` | Prometheus node_exporter 설치 스크립트 |
+
+## 설정 파일
+
+### agent.conf
+
+에이전트 동작에 필요한 환경변수를 정의한다. 설치 시 Difflyzr 서버에서 자동으로 다운로드된다.
+
+주요 설정 항목:
+
+| 항목 | 설명 |
+|------|------|
+| `AGENT_VERSION` | 현재 에이전트 버전 |
+| `SERVER_HOST` | Difflyzr 서버 IP (환경변수 `DIFFLYZR_SERVER_HOST`로 오버라이드 가능) |
+| `SERVER_PORT` | Difflyzr 서버 포트 (기본값: `18917`) |
+| `RANDOM_DELAY_MAX` | cron 실행 시 최대 딜레이(초). hostname 해시 기반으로 분산 |
+| `MAX_RETRIES` | 업로드 실패 시 재시도 횟수 |
+| `RETRY_DELAY` | 재시도 간격(초) |
+
+서버 IP를 변경해야 할 경우 환경변수로 오버라이드할 수 있다.
+
+```bash
+export DIFFLYZR_SERVER_HOST=192.168.0.100
+/opt/Difflyzr/bin/collector.sh
+```
+
+### token.conf
+
+Difflyzr 서버 인증에 사용하는 Bearer 토큰을 저장한다.
+
+```
+Bearer <your_token_here>
+```
+
+토큰은 Difflyzr 웹 UI의 설정 페이지에서 확인 및 변경할 수 있다. 파일 권한은 `600`으로 제한된다.
 
 ## 설치
 
@@ -52,9 +86,20 @@ crontab -e
 30 5 * * * /opt/Difflyzr/bin/collector.sh
 ```
 
+설치 경로: `/opt/Difflyzr/`
+
+```
+/opt/Difflyzr/
+  bin/collector.sh   # 수집 스크립트
+  conf/agent.conf    # 서버 접속 설정
+  conf/token.conf    # 인증 토큰
+  conf/version       # 현재 에이전트 버전
+  log/               # 수집 로그 (로컬 임시 저장)
+```
+
 ## 동작 방식
 
-1. 설치 시 `collector.sh`, `agent.conf`, `token.conf` 를 Difflyzr 서버에서 다운로드
+1. 설치 시 `collector.sh`, `agent.conf`, `token.conf`를 Difflyzr 서버에서 다운로드
 2. cron 실행 시 hostname 기반 랜덤 딜레이 후 수집 시작 (동시 접속 분산)
 3. 현재 에이전트 버전을 서버에 보고
 4. 서버로부터 업데이트 필요 여부 확인 후 자동 업데이트
@@ -68,4 +113,4 @@ crontab -e
 
 ## 관련 저장소
 
-- [Difflyzr](https://github.com/coolcho89/Difflyzr) — 서버 플릿 모니터링 웹 서비스
+- [Difflyzr](https://github.com/coolcho89/Difflyzr) — 서버 관리 웹 서비스
